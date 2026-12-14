@@ -40,3 +40,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 !.env.example
+
+# temporary stand-in photos (client originals replace these); never commit
+seed-photos/

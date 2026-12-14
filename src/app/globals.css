@@ -240,7 +240,7 @@ body.menu-open .menu a.big{transform:none;opacity:1}
 .ahero .eyebrow{color:rgba(255,255,255,.85)}
 .ahero h1{margin-top:14px}
 .back{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:22px;color:rgba(255,255,255,.85)}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;margin-top:48px}
+.facts{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;margin-top:48px}
 .facts dt{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)}
 .facts dd{font-family:var(--serif);font-size:22px;margin-top:4px}
 .gal{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(10px,1.4vw,20px)}
@@ -448,4 +448,22 @@ fieldset.f{border:0}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
+}
+
+/* ===== Messenger inquiry (replaces the prototype's form) ===== */
+@layer components {
+  .masonry-wrap{padding:clamp(36px,5vw,64px) 0 clamp(80px,10vw,140px)}
+  .inq-card{border-top:1px solid var(--line-2);padding-top:28px}
+  .checklist{list-style:none;margin:18px 0 30px}
+  .checklist li{display:flex;gap:18px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line)}
+  .checklist li:last-child{border-bottom:1px solid var(--line)}
+  .checklist .n{font-family:var(--serif);font-style:italic;color:var(--accent);font-size:20px;min-width:28px}
+  .checklist b{font-family:var(--serif);font-weight:400;font-size:26px;display:block;line-height:1.2}
+  .checklist small{color:var(--ink-2);font-size:15px}
+  .pkg-chosen{margin:-8px 0 24px;font-size:15px;color:var(--ink-2)}
+  .pkg-chosen b{font-weight:400;color:var(--ink)}
+  .msgr-big .ic{width:46px;height:46px;border-radius:50%;background:var(--paper);color:var(--ink);display:grid;place-items:center;flex:none}
+  .msgr-big b{display:block;font-weight:400;font-size:18px}
+  .msgr-big small{opacity:.7;font-size:13px}
+  .msgr-big .arrow{margin-left:auto}
 }

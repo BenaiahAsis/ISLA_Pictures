@@ -1,9 +1,26 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/site/Sections";
+import { PortfolioGrid } from "@/components/portfolio/PortfolioGrid";
+import { CtaBanner, Rich } from "@/components/site/Sections";
+import { getAlbums } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Portfolio" };
+export const metadata: Metadata = {
+  title: "Portfolio",
+  description: "Wedding, prenup and couple stories photographed in Bacolod and across Negros Occidental.",
+};
 
-// Phase 1 placeholder; the real page arrives in Phase 2.
-export default function Page() {
-  return <PageHero eyebrow="Portfolio" title="Coming in *Phase 2*" lead="This page is a placeholder so the menu, header and mobile bar can be tested." />;
+export default async function PortfolioPage() {
+  const albums = await getAlbums();
+  const ctaPhoto = albums[albums.length - 1]?.cover ?? null;
+  return (
+    <>
+      <section className="phero">
+        <div className="wrap">
+          <p className="eyebrow rv">Portfolio</p>
+          <h1 className="d1 rv d1x"><Rich text="Every story, *its own light*" /></h1>
+          <PortfolioGrid albums={albums} />
+        </div>
+      </section>
+      <CtaBanner eyebrow="Like what you see?" title="Let’s make *yours* next" photo={ctaPhoto} />
+    </>
+  );
 }

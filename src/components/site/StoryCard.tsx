@@ -1,0 +1,41 @@
+import Link from "next/link";
+import { Arrow } from "@/components/icons";
+import { Photo } from "@/components/Photo";
+import { cardRatio, shortPlace } from "@/lib/format";
+import type { AlbumSummary } from "@/lib/data/types";
+
+/** The prototype's `.story` card: photo, hover "View story" pill, title + category · place. */
+export function StoryCard({
+  album,
+  className = "",
+  natural = false,
+  sizes = "(max-width: 960px) 100vw, 50vw",
+}: {
+  album: AlbumSummary;
+  className?: string;
+  /** Use the photo's own proportions (portfolio masonry) instead of the layout class's ratio. */
+  natural?: boolean;
+  sizes?: string;
+}) {
+  const c = album.cover;
+  return (
+    <Link href={`/portfolio/${album.slug}`} className={`story rv ${className}`}>
+      <Photo
+        photo={c}
+        alt={`${album.title}: ${album.category} in ${album.location}`}
+        sizes={sizes}
+        style={natural && c ? { aspectRatio: cardRatio(c.width, c.height) } : undefined}
+      />
+      <span className="view">
+        View story <Arrow />
+      </span>
+      <div className="cap">
+        <h3>{album.title}</h3>
+        <small>
+          {album.category}
+          {album.location ? ` · ${shortPlace(album.location)}` : ""}
+        </small>
+      </div>
+    </Link>
+  );
+}

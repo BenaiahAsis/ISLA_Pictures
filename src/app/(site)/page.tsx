@@ -1,53 +1,120 @@
 import Link from "next/link";
+import { Arrow } from "@/components/icons";
 import { Photo } from "@/components/Photo";
+import { HeroSlider } from "@/components/home/HeroSlider";
+import { TestimonialSlider } from "@/components/home/TestimonialSlider";
 import { CtaBanner, Rich } from "@/components/site/Sections";
+import { StoryCard } from "@/components/site/StoryCard";
+import { getAlbums, getSettings, getStrip, getTestimonials } from "@/lib/data";
+import { socialLinks } from "@/lib/site";
 
-/**
- * Phase 1 placeholder home: shows the layout (transparent header over the hero,
- * reveal animations, footer, mobile bar). Phase 2 replaces it with the real,
- * database-driven home page.
- */
-export default function Home() {
+const GRID = ["s-a", "s-b d1x", "s-c", "s-d d1x"];
+
+export default async function Home() {
+  const [s, albums, strip, testimonials] = await Promise.all([getSettings(), getAlbums(), getStrip(), getTestimonials()]);
+  const links = socialLinks({ facebookUrl: s.facebookUrl, messengerUsername: s.messengerUsername, instagramHandle: s.instagramHandle });
+
+  // Four featured stories; if the owner marked fewer, fill up with the newest others.
+  const featured = [...albums.filter((a) => a.featured), ...albums.filter((a) => !a.featured)].slice(0, 4);
+  const portrait = s.portrait ?? albums[1]?.cover ?? albums[0]?.cover ?? null;
+  const ctaPhoto = s.heroSlides[s.heroSlides.length - 1]?.photo ?? albums[0]?.cover ?? null;
+
   return (
     <>
-      <section className="hero" aria-label="Featured photographs">
-        <div className="slide on"><Photo alt="" priority /></div>
+      <HeroSlider slides={s.heroSlides}>
         <div className="copy">
           <div className="wrap">
-            <p className="eyebrow">Bacolod · Negros Occidental · Philippines</p>
-            <h1 className="d1"><Rich text="Quiet, timeless stories in *soft Negros light*" /></h1>
+            <p className="eyebrow">{s.heroEyebrow}</p>
+            <h1 className="d1"><Rich text={s.heroTitle} /></h1>
             <div className="row">
               <Link href="/inquire" className="btn btn-light">Check your date</Link>
               <Link href="/portfolio" className="btn btn-ghost-w">See the stories</Link>
             </div>
           </div>
         </div>
-      </section>
+      </HeroSlider>
 
       <section className="section intro">
         <div className="wrap">
-          <p className="eyebrow rv">Wedding &amp; couple photography</p>
-          <p className="statement rv d1x"><Rich text="We don’t direct your day. We *notice* it, and keep it for you like an heirloom." /></p>
+          <p className="eyebrow rv">{s.introEyebrow}</p>
+          <p className="statement rv d1x"><Rich text={s.introStatement} /></p>
           <div className="sig rv d2x">
-            <div className="stat"><b>7</b><span>Years in Negros</span></div>
-            <div className="stat"><b>200+</b><span>Couples</span></div>
-            <div className="stat"><b>4–6</b><span>Weeks to gallery</span></div>
+            {s.stats.map((st) => (
+              <div className="stat" key={st.label}><b>{st.value}</b><span>{st.label}</span></div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {featured.length > 0 && (
+        <section className="section" style={{ paddingTop: 0 }}>
+          <div className="wrap">
+            <div className="head rv">
+              <div><p className="eyebrow">Selected stories</p><h2 className="d2">Recent <em>love stories</em></h2></div>
+              <Link href="/portfolio" className="link">All stories <Arrow /></Link>
+            </div>
+            <div className="stories">
+              {featured.map((a, i) => (
+                <StoryCard key={a.id} album={a} className={GRID[i]} sizes={i === 0 ? "(max-width: 960px) 100vw, 58vw" : "(max-width: 960px) 100vw, 40vw"} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className="section band">
+        <div className="wrap split">
+          <div className="rv">
+            <Photo photo={portrait} alt="ISLA Pictures photographer" sizes="(max-width: 960px) 100vw, 45vw" />
+          </div>
+          <div className="stack rv d1x">
+            <p className="eyebrow">The photographer</p>
+            <h2 className="d2"><Rich text={s.aboutTeaserTitle} /></h2>
+            <p className="lead">{s.aboutTeaserText}</p>
+            <Link href="/about" className="link">Meet the photographer <Arrow /></Link>
           </div>
         </div>
       </section>
 
       <section className="section dark">
         <div className="wrap">
-          <div className="head rv"><div><p className="eyebrow">How it works</p><h2 className="d2"><Rich text="Three easy steps to *your gallery*" /></h2></div></div>
+          <div className="head rv"><div><p className="eyebrow">How it works</p><h2 className="d2">Three easy steps to <em>your gallery</em></h2></div></div>
           <div className="steps">
-            <div className="step rv"><span className="n">i.</span><h3>Check your date</h3><p className="muted">Send your date and venue on Messenger. We usually reply within a day.</p></div>
-            <div className="step rv d1x"><span className="n">ii.</span><h3>Plan together</h3><p className="muted">A relaxed call to plan your timeline, favourite spots and the people who matter most.</p></div>
-            <div className="step rv d2x"><span className="n">iii.</span><h3>Relive it</h3><p className="muted">Sneak peeks within 48 hours, then your full private online gallery in 4 to 6 weeks.</p></div>
+            {s.steps.map((st, i) => (
+              <div className={`step rv ${i ? `d${i}x` : ""}`} key={st.title}>
+                <span className="n">{["i.", "ii.", "iii.", "iv."][i]}</span>
+                <h3>{st.title}</h3>
+                <p className="muted">{st.text}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      <CtaBanner eyebrow="Now booking 2026 & 2027" title="Tell us about *your day*" />
+      {testimonials.length > 0 && (
+        <section className="section">
+          <div className="wrap quote">
+            <p className="eyebrow rv">Kind words</p>
+            <TestimonialSlider items={testimonials} />
+          </div>
+        </section>
+      )}
+
+      {strip.length > 0 && (
+        <section style={{ paddingBottom: "clamp(80px,10vw,140px)" }}>
+          <div className="wrap head rv">
+            <div><p className="eyebrow">On Instagram</p><h2 className="d3">{links.instagramHandle}</h2></div>
+            <a href={links.instagram} target="_blank" rel="noopener" className="link">Follow along <Arrow /></a>
+          </div>
+          <div className="strip">
+            {strip.map((p, i) => (
+              <Photo key={p.id ?? i} photo={p} alt="" sizes="(max-width: 640px) 60vw, 300px" />
+            ))}
+          </div>
+        </section>
+      )}
+
+      <CtaBanner eyebrow={links.bookingLine.replace(/^Booking/i, "Now booking")} title="Tell us about *your day*" photo={ctaPhoto} />
     </>
   );
 }

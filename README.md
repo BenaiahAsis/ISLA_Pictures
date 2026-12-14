@@ -33,3 +33,22 @@ Then open http://localhost:3000.
    insert into public.admins (user_id) values ('PASTE-UID-HERE');
    ```
    Only users in `admins` can change anything; everyone else is read-only.
+
+## Load the starter content (Phase 2)
+
+The public pages read everything from Supabase. Until it is connected, the site shows the same starter content from the local `seed-photos/` folder (so `npm run dev` always works).
+
+1. Make sure the schema is installed and `.env.local` is filled in (steps above).
+2. Put the stand-in photos in `seed-photos/<folder>/` (already there on this computer; the folder is git-ignored and never pushed).
+3. Run:
+   ```powershell
+   npm run seed
+   ```
+   It resizes each photo to max 2000 px WebP, makes a blur preview, uploads to Storage, and fills the stories, packages, FAQs, testimonials and site text. Use `npm run seed -- --reset` to wipe and reload, or `npm run seed -- --dry-run` to test the photo processing without touching Supabase.
+4. Restart `npm run dev`. The site now reads from Supabase (the `/dev-photos` route turns itself off).
+
+**All text and the stats/prices/testimonials in the starter content are samples**, and the couples' names come from public album titles. The owner replaces them from `/admin` (Phase 3 and 4).
+
+## Inquiries
+
+There is no inquiry form. The Inquire page and every "Book" button open Messenger (`m.me/<page>`) with a ready-to-fill message, and the chosen package (`/inquire?pkg=Heritage`) is included. The Messenger username and Facebook/Instagram links are in the `site_settings` table and editable in the admin in Phase 4.

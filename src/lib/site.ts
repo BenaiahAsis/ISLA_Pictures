@@ -51,4 +51,8 @@ export function messengerWithText(messengerUrl: string, text: string) {
   return `${messengerUrl}?text=${encodeURIComponent(text)}`;
 }
 
-export const DEFAULT_LINKS = socialLinks({});
+/** The real ISLA Pictures page: facebook.com/islapictures.bcd (m.me/islapictures.bcd for Messenger). */
+export const DEFAULT_LINKS = socialLinks({
+  facebookUrl: "https://www.facebook.com/islapictures.bcd",
+  messengerUsername: "islapictures.bcd",
+});

@@ -3,13 +3,9 @@
 import Image from "next/image";
 import { useState, type CSSProperties } from "react";
 
-export type PhotoData = {
-  src: string;
-  width: number;
-  height: number;
-  blur?: string | null;
-  alt?: string | null;
-};
+import type { PhotoData } from "@/lib/data/types";
+
+export type { PhotoData };
 
 type Props = {
   photo?: PhotoData | null;
