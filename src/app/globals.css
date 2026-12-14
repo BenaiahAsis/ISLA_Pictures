@@ -518,3 +518,35 @@ fieldset.f{border:0}
   .agrid{grid-template-columns:1fr}
   .pgrid{grid-template-columns:repeat(2,1fr)}
 }
+
+/* ===== admin (Phase 4) ===== */
+.warn-note{background:#FBEFD9;color:#7A5413}
+.rows{display:flex;flex-direction:column;gap:14px}
+.rowcard{background:#FAF7F2;border-radius:12px;padding:16px 18px}
+.rowcard-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.rowcard-head b{font-weight:400;font-family:var(--serif);font-size:20px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.check{display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--ink)}
+.pairs{display:flex;flex-direction:column;gap:10px}
+.pair{display:grid;grid-template-columns:1fr 1.6fr auto;gap:10px;align-items:center}
+.pair.long{align-items:start}
+.pair input,.pair textarea{border:1px solid #E7DDD2;border-radius:8px;background:#fff;padding:9px 11px;font-size:15px;outline:none;font-family:inherit}
+.pair input:focus,.pair textarea:focus{border-color:var(--ink)}
+.pair.hero{grid-template-columns:64px 1fr auto}
+.hthumb{position:relative;width:64px;height:64px;border-radius:8px;overflow:hidden;background:#E9DFD3;display:grid;place-items:center;font-size:12px;color:var(--ink-3)}
+.hthumb.big{width:96px;height:120px}
+.hthumb img{object-fit:cover}
+.portrait-row{display:flex;gap:16px;align-items:center}
+.picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;max-height:320px;overflow:auto;padding:4px}
+.pick{position:relative;aspect-ratio:1;border:0;border-radius:8px;overflow:hidden;cursor:pointer;padding:0;background:#E9DFD3}
+.pick img{object-fit:cover}
+.pick:hover{outline:2px solid var(--accent)}
+.f small.sub{font-size:12.5px}
+@media (max-width:960px){
+  .pair{grid-template-columns:1fr auto}
+  .pair>:nth-child(2){grid-column:1}
+  .pair>button{grid-row:1/3;grid-column:2}
+  .pair.hero{grid-template-columns:64px 1fr}
+  .pair.hero .pactions{grid-column:1/-1}
+  .admtabs a,.admtabs button{padding:6px 5px;font-size:10.5px}
+}

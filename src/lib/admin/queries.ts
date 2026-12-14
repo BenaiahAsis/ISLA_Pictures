@@ -1,6 +1,7 @@
 import { photoUrl } from "@/lib/supabase/env";
 import { serverClient } from "@/lib/supabase/server";
 import type { Category } from "@/lib/data/types";
+import { ROW_TABLES, type RowData, type RowTable } from "./rows";
 
 export type AdminAlbum = {
   id: string;
@@ -128,4 +129,64 @@ export async function getAdminAlbum(id: string): Promise<{ album: AdminAlbum; ph
       alt: p.alt,
     })),
   };
+}
+
+// ------------------------------------------------------------------ Phase 4: text, lists, storage
+
+export type AdminSettings = Record<string, string> & {
+  stats: { value: string; label: string }[];
+  steps: { title: string; text: string }[];
+  about_values: { title: string; text: string }[];
+  hero_slides: { photo_id: string; caption: string }[];
+  portrait_photo_id: string | null;
+};
+
+export async function getAdminSettings() {
+  const supabase = await serverClient();
+  const { data, error } = await supabase.from("site_settings").select("*").eq("id", 1).single();
+  if (error) throw new Error(`Couldn't load page text: ${error.message}`);
+  const s = data as unknown as AdminSettings;
+  const ids = [...(s.hero_slides ?? []).map((x) => x.photo_id), s.portrait_photo_id].filter(Boolean) as string[];
+  const { data: ph } = ids.length
+    ? await supabase.from("photos").select("id, storage_path, width, height, blur_data_url").in("id", ids)
+    : { data: [] };
+  const photos: Record<string, { url: string; width: number; height: number; blur: string | null }> = {};
+  (ph ?? []).forEach((p) => (photos[p.id] = { url: photoUrl(p.storage_path), width: p.width, height: p.height, blur: p.blur_data_url }));
+  return { settings: s, photos };
+}
+
+/** Every album photo, newest first, for the hero-photo picker. */
+export async function listPickerPhotos() {
+  const supabase = await serverClient();
+  const { data } = await supabase
+    .from("photos")
+    .select("id, storage_path, width, height, blur_data_url")
+    .not("album_id", "is", null)
+    .order("created_at", { ascending: false })
+    .limit(300);
+  return (data ?? []).map((p) => ({ id: p.id, url: photoUrl(p.storage_path), width: p.width, height: p.height, blur: p.blur_data_url }));
+}
+
+export async function getRows(table: RowTable): Promise<RowData[]> {
+  const supabase = await serverClient();
+  const { data, error } = await supabase.from(table).select("*").order("sort_order");
+  if (error) throw new Error(`Couldn't load ${table}: ${error.message}`);
+  const cfg = ROW_TABLES[table];
+  return (data ?? []).map((r) => {
+    const row: RowData = { id: r.id };
+    for (const f of cfg.fields) row[f.key] = (r as Record<string, never>)[f.key] ?? (f.type === "bool" ? false : f.type === "lines" ? [] : "");
+    return row;
+  });
+}
+
+export const STORAGE_LIMIT_BYTES = 1024 * 1024 * 1024; // Supabase free plan: 1 GB
+
+export async function getStorageUsage() {
+  const supabase = await serverClient();
+  const { data, error } = await supabase.rpc("storage_used_bytes");
+  const { data: avg } = await supabase.from("photos").select("bytes").gt("bytes", 0).limit(200);
+  if (error || data == null) return null;
+  const sizes = (avg ?? []).map((p) => p.bytes as number);
+  const avgBytes = sizes.length ? sizes.reduce((a, b) => a + b, 0) / sizes.length : 400 * 1024;
+  return { used: Number(data), limit: STORAGE_LIMIT_BYTES, avgPhoto: avgBytes };
 }

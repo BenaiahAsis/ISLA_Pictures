@@ -7,7 +7,13 @@ import { signOut } from "@/app/admin/actions";
 const ITEMS = [
   { href: "/admin", label: "Albums", short: "Albums", icon: "▣" },
   { href: "/admin/albums/new", label: "New album", short: "New", icon: "＋" },
+  { href: "/admin/content", label: "Page text", short: "Text", icon: "✎" },
+  { href: "/admin/offers", label: "Packages", short: "Prices", icon: "◇" },
+  { href: "/admin/testimonials", label: "Kind words", short: "Reviews", icon: "❝" },
 ];
+
+/** Page inbox for Messenger inquiries (they arrive in Facebook, not in this studio). */
+const INBOX = "https://business.facebook.com/latest/inbox/all";
 
 export function AdminNav({ email }: { email: string }) {
   const path = usePathname();
@@ -23,7 +29,10 @@ export function AdminNav({ email }: { email: string }) {
             {i.icon} {i.label}
           </Link>
         ))}
-        <Link className="sp" href="/" target="_blank">
+        <a className="sp" href={INBOX} target="_blank" rel="noreferrer">
+          ✉ Messages ↗
+        </a>
+        <Link href="/" target="_blank">
           ↗ View website
         </Link>
         <form action={signOut}>
@@ -39,9 +48,9 @@ export function AdminNav({ email }: { email: string }) {
             <span>{i.short}</span>
           </Link>
         ))}
-        <Link href="/" target="_blank">
-          ↗<span>Site</span>
-        </Link>
+        <a href={INBOX} target="_blank" rel="noreferrer">
+          ✉<span>Inbox</span>
+        </a>
         <form action={signOut}>
           <button type="submit">
             ⎋<span>Sign out</span>
