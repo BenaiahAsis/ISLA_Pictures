@@ -49,6 +49,10 @@ The public pages read everything from Supabase. Until it is connected, the site 
 
 **All text and the stats/prices/testimonials in the starter content are samples**, and the couples' names come from public album titles. The owner replaces them from `/admin` (Phase 3 and 4).
 
+## Using the studio (`/admin`)
+
+Sign in at `/admin` with the owner email and password. Albums: create one, add photos (drag in or tap to choose; they are shrunk to 2000 px WebP in the browser first), drag to reorder, pick the cover, delete. The switches on the dashboard publish an album and show it on the home page. Changes appear on the public site immediately. Page text, packages and the storage meter arrive in Phase 4.
+
 ## Inquiries
 
 There is no inquiry form. The Inquire page and every "Book" button open Messenger (`m.me/<page>`) with a ready-to-fill message, and the chosen package (`/inquire?pkg=Heritage`) is included. The Messenger username and Facebook/Instagram links are in the `site_settings` table and editable in the admin in Phase 4.
