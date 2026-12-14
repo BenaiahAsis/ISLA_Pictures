@@ -5,6 +5,7 @@ import { getSettings } from "@/lib/data";
 import { socialLinks } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/inquire" },
   title: "Check your date",
   description: "Message ISLA Pictures on Messenger to check availability for your wedding, prenup or couple session.",
 };

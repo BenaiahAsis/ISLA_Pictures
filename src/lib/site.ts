@@ -56,3 +56,15 @@ export const DEFAULT_LINKS = socialLinks({
   facebookUrl: "https://www.facebook.com/islapictures.bcd",
   messengerUsername: "islapictures.bcd",
 });
+
+/**
+ * Public address of the site, used for canonical links, sitemap and share previews.
+ * Set NEXT_PUBLIC_SITE_URL when the custom domain is connected. On Vercel it falls back to the
+ * project's production address, so the default islapictures.vercel.app works with no setup.
+ */
+export function siteUrl() {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  const raw = explicit || (vercel ? `https://${vercel}` : "http://localhost:3000");
+  return raw.replace(/\/+$/, "");
+}

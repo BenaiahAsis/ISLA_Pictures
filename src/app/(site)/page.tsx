@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Arrow } from "@/components/icons";
 import { Photo } from "@/components/Photo";
@@ -6,7 +7,9 @@ import { TestimonialSlider } from "@/components/home/TestimonialSlider";
 import { CtaBanner, Rich } from "@/components/site/Sections";
 import { StoryCard } from "@/components/site/StoryCard";
 import { getAlbums, getSettings, getStrip, getTestimonials } from "@/lib/data";
-import { socialLinks } from "@/lib/site";
+import { SITE, siteUrl, socialLinks } from "@/lib/site";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const GRID = ["s-a", "s-b d1x", "s-c", "s-d d1x"];
 
@@ -19,8 +22,22 @@ export default async function Home() {
   const portrait = s.portrait ?? albums[1]?.cover ?? albums[0]?.cover ?? null;
   const ctaPhoto = s.heroSlides[s.heroSlides.length - 1]?.photo ?? albums[0]?.cover ?? null;
 
+  // Helps Google show the studio as a local business (name, area, social profile).
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: SITE.name,
+    description: SITE.description,
+    url: siteUrl(),
+    image: `${siteUrl()}/opengraph-image`,
+    areaServed: "Negros Occidental, Philippines",
+    address: { "@type": "PostalAddress", addressLocality: "Bacolod City", addressRegion: "Negros Occidental", addressCountry: "PH" },
+    sameAs: [links.facebook, links.instagram].filter((u, i, a) => u.startsWith("http") && a.indexOf(u) === i),
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <HeroSlider slides={s.heroSlides}>
         <div className="copy">
           <div className="wrap">

@@ -5,6 +5,7 @@ import { getAddons, getAlbums, getFaqs, getPackages, getSettings } from "@/lib/d
 import { peso } from "@/lib/format";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/packages" },
   title: "Packages",
   description: "Wedding, prenup and couple photography collections from ISLA Pictures, with add-ons and answers to common questions.",
 };

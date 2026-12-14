@@ -53,6 +53,22 @@ The public pages read everything from Supabase. Until it is connected, the site 
 
 Sign in at `/admin` with the owner email and password. Albums: create one, add photos (drag in or tap to choose; they are shrunk to 2000 px WebP in the browser first), drag to reorder, pick the cover, delete. The switches on the dashboard publish an album and show it on the home page. Changes appear on the public site immediately. Page text, packages and the storage meter arrive in Phase 4.
 
+## Deploy to Vercel (free)
+
+1. Push the code to GitHub (done). Then at https://vercel.com → **Add New → Project** → import `ISLA_Pictures`. Framework is detected as Next.js; leave the build settings alone.
+2. Before the first deploy, add these **Environment Variables** (Production, Preview and Development):
+   - `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`: same as `.env.local`.
+   - `CRON_SECRET`: any long random string (it protects the daily keep-alive call).
+   - `NEXT_PUBLIC_SITE_URL`: leave empty at first (the Vercel address is used automatically). Set it to `https://yourdomain.com` once a custom domain is connected.
+   - **Do NOT add `SUPABASE_SERVICE_ROLE_KEY`.** It is only for the local seed script.
+3. Click **Deploy**. To get the `islapictures.vercel.app` address, name the project `islapictures` (Project Settings → General), if the name is free.
+4. In Supabase: **Authentication → URL Configuration** → set **Site URL** to the live address.
+5. Custom domain later: Vercel → Project → **Settings → Domains** → add it, follow the DNS steps, then update `NEXT_PUBLIC_SITE_URL` and redeploy.
+
+**Keep-alive:** [`vercel.json`](vercel.json) calls `/api/keepalive` once a day. It pings the database so Supabase's free plan never pauses the project for inactivity.
+
+**SEO built in:** page titles and descriptions, canonical links, share-preview images (home and each story use their cover photo), a favicon, `/sitemap.xml` (updates as albums are published), `/robots.txt` (keeps `/admin` out of search), and business info for Google. After launch, submit `https://yourdomain.com/sitemap.xml` in Google Search Console.
+
 ## Inquiries
 
 There is no inquiry form. The Inquire page and every "Book" button open Messenger (`m.me/<page>`) with a ready-to-fill message, and the chosen package (`/inquire?pkg=Heritage`) is included. The Messenger username and Facebook/Instagram links are in the `site_settings` table and editable in the admin in Phase 4.

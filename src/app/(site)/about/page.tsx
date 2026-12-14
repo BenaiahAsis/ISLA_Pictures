@@ -4,6 +4,7 @@ import { CtaBanner, Rich } from "@/components/site/Sections";
 import { getAlbums, getSettings } from "@/lib/data";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About",
   description: "Meet the photographer behind ISLA Pictures: patient, warm and a little old-fashioned.",
 };

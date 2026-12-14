@@ -4,6 +4,7 @@ import { CtaBanner, Rich } from "@/components/site/Sections";
 import { getAlbums } from "@/lib/data";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/portfolio" },
   title: "Portfolio",
   description: "Wedding, prenup and couple stories photographed in Bacolod and across Negros Occidental.",
 };

@@ -20,6 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/portfolio/[slug]"
   const { album } = data;
   return {
     title: album.title,
+    alternates: { canonical: `/portfolio/${album.slug}` },
     description: album.story || `${album.category} photographed by ISLA Pictures in ${album.location}.`,
   };
 }
