@@ -1,8 +1,13 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { LoginForm } from "@/components/admin/LoginForm";
+import { getAdmin } from "@/lib/admin/auth";
 import { hasSupabase } from "@/lib/supabase/env";
 
-export default function LoginPage() {
+export default async function LoginPage() {
+  // Already signed in as the owner (checked with Supabase, same as the panel): go to the studio.
+  if (hasSupabase && (await getAdmin())) redirect("/admin");
+
   return (
     <main className="adm-login">
       <div className="card">

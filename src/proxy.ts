@@ -33,7 +33,10 @@ export async function proxy(request: NextRequest) {
   const signedIn = Boolean(data?.claims);
 
   if (!signedIn && !isLogin) return NextResponse.redirect(new URL("/admin/login", request.url));
-  if (signedIn && isLogin) return NextResponse.redirect(new URL("/admin", request.url));
+  // A signed-in visitor on the login page is NOT sent on from here. getClaims only checks the
+  // cookie's signature, so a session that was ended on the server (sign-out cut short, revoked)
+  // still looks signed in, while the panel asks Supabase and sends it back here: a redirect loop.
+  // The login page makes that call itself with the same check as the panel (getAdmin).
   return response;
 }
 
