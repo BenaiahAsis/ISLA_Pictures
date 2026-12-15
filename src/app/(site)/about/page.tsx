@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Photo } from "@/components/Photo";
 import { CtaBanner, Rich } from "@/components/site/Sections";
 import { getAlbums, getSettings } from "@/lib/data";
+import { PageFade } from "@/components/site/PageFade";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/about" },
@@ -14,7 +15,7 @@ export default async function AboutPage() {
   const portrait = s.portrait ?? albums[1]?.cover ?? albums[0]?.cover ?? null;
   const ctaPhoto = albums[albums.length - 1]?.cover ?? null;
   return (
-    <>
+    <PageFade>
       <section className="phero" style={{ paddingBottom: 0 }}>
         <div className="wrap split" style={{ alignItems: "end" }}>
           <div className="rv">
@@ -46,6 +47,6 @@ export default async function AboutPage() {
       </section>
 
       <CtaBanner eyebrow="Let’s meet" title="Coffee in Bacolod *or a quick call?*" photo={ctaPhoto} />
-    </>
+    </PageFade>
   );
 }

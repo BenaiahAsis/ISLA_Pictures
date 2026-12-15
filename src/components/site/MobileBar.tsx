@@ -20,7 +20,7 @@ export function MobileBar({ messenger }: { messenger: string }) {
   if (pathname.startsWith("/inquire")) return null;
 
   return (
-    <div className={`mbar ${show ? "show" : ""}`}>
+    <div className={`mbar ${show ? "show" : ""}`} style={{ viewTransitionName: "mobile-bar" }}>
       <a href={messenger} target="_blank" rel="noopener">
         <MessengerIcon />
         Message

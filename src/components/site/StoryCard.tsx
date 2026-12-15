@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { Arrow } from "@/components/icons";
 import { Photo } from "@/components/Photo";
 import { cardRatio, shortPlace } from "@/lib/format";
@@ -23,12 +24,14 @@ export function StoryCard({
   const c = album.cover;
   return (
     <Link href={`/portfolio/${album.slug}`} className={`story rv ${className}`}>
+      <ViewTransition name={`cover-${album.slug}`} share="morph" default="none">
       <Photo
         photo={c}
         alt={`${album.title}: ${album.category} in ${album.location}`}
         sizes={sizes}
         style={natural && c ? { aspectRatio: cardRatio(c.width, c.height) } : undefined}
       />
+      </ViewTransition>
       <span className="view">
         View story <Arrow />
       </span>

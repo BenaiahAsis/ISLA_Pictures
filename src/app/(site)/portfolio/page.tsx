@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PortfolioGrid } from "@/components/portfolio/PortfolioGrid";
 import { CtaBanner, Rich } from "@/components/site/Sections";
 import { getAlbums } from "@/lib/data";
+import { PageFade } from "@/components/site/PageFade";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/portfolio" },
@@ -13,7 +14,7 @@ export default async function PortfolioPage() {
   const albums = await getAlbums();
   const ctaPhoto = albums[albums.length - 1]?.cover ?? null;
   return (
-    <>
+    <PageFade>
       <section className="phero">
         <div className="wrap">
           <p className="eyebrow rv">Portfolio</p>
@@ -22,6 +23,6 @@ export default async function PortfolioPage() {
         </div>
       </section>
       <CtaBanner eyebrow="Like what you see?" title="Let’s make *yours* next" photo={ctaPhoto} />
-    </>
+    </PageFade>
   );
 }

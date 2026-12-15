@@ -3,6 +3,7 @@ import { MessengerInquiry } from "@/components/inquire/MessengerInquiry";
 import { Rich } from "@/components/site/Sections";
 import { getSettings } from "@/lib/data";
 import { socialLinks } from "@/lib/site";
+import { PageFade } from "@/components/site/PageFade";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/inquire" },
@@ -14,6 +15,7 @@ export default async function InquirePage() {
   const s = await getSettings();
   const links = socialLinks({ facebookUrl: s.facebookUrl, messengerUsername: s.messengerUsername });
   return (
+    <PageFade>
     <section className="phero" style={{ paddingBottom: "clamp(80px,10vw,140px)" }}>
       <div className="wrap inq">
         <aside className="rv">
@@ -28,5 +30,6 @@ export default async function InquirePage() {
         </div>
       </div>
     </section>
+    </PageFade>
   );
 }

@@ -57,7 +57,7 @@ export function Header({ links }: { links: SocialLinks }) {
 
   return (
     <>
-      <header className={cls}>
+      <header className={cls} style={{ viewTransitionName: "site-header" }}>
         <div className="wrap">
           <Link href="/" className="logo" aria-label="ISLAPICTURES home">
             ISLA<i>PICTURES</i>

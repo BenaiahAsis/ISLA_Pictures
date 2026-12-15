@@ -8,6 +8,7 @@ import { CtaBanner, Rich } from "@/components/site/Sections";
 import { StoryCard } from "@/components/site/StoryCard";
 import { getAlbums, getSettings, getStrip, getTestimonials } from "@/lib/data";
 import { SITE, siteUrl, socialLinks } from "@/lib/site";
+import { PageFade } from "@/components/site/PageFade";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -36,7 +37,7 @@ export default async function Home() {
   };
 
   return (
-    <>
+    <PageFade>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <HeroSlider slides={s.heroSlides}>
         <div className="copy">
@@ -132,6 +133,6 @@ export default async function Home() {
       )}
 
       <CtaBanner eyebrow={links.bookingLine.replace(/^Booking/i, "Now booking")} title="Tell us about *your day*" photo={ctaPhoto} />
-    </>
+    </PageFade>
   );
 }

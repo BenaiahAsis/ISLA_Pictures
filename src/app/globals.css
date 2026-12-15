@@ -445,7 +445,38 @@ fieldset.f{border:0}
 .msgr-big:hover{background:var(--accent)}
 }
 
+/* ---------- added motion: hero entrance + view transitions ---------- */
+/* Home hero copy rises in once on load (eyebrow, headline, buttons). */
+.hero .copy .wrap>*{animation:rise .9s var(--ease) both}
+.hero .copy .wrap>:nth-child(1){animation-delay:.15s}
+.hero .copy .wrap>:nth-child(2){animation-delay:.3s}
+.hero .copy .wrap>:nth-child(3){animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* Clicks pass through to the live page while a transition runs */
+::view-transition{pointer-events:none}
+
+/* Page crossfade (PageFade): old page leaves quickly, new one arrives gently. Opacity only. */
+::view-transition-old(.page-fade){animation:200ms var(--ease) both vt-fade reverse}
+::view-transition-new(.page-fade){animation:350ms var(--ease) 150ms both vt-fade}
+
+/* Story cover grows into the album hero (and back) */
+::view-transition-group(.morph){animation-duration:500ms;animation-timing-function:var(--ease)}
+::view-transition-image-pair(.morph){animation-name:vt-via-blur}
+
+/* Portfolio filter: the old grid fades out, new cards fade up through .rv */
+::view-transition-old(.grid-out){animation:200ms var(--ease) both vt-fade reverse}
+
+/* Header and mobile bar stay put during page transitions */
+::view-transition-group(site-header),::view-transition-group(mobile-bar){animation:none;z-index:100}
+::view-transition-old(site-header),::view-transition-old(mobile-bar){display:none}
+::view-transition-new(site-header),::view-transition-new(mobile-bar){animation:none}
+
+@keyframes vt-fade{from{opacity:0}to{opacity:1}}
+@keyframes vt-via-blur{30%{filter:blur(3px)}}
+
 @media (prefers-reduced-motion: reduce){
+  ::view-transition-old(*),::view-transition-new(*),::view-transition-group(*){animation-duration:0s!important;animation-delay:0s!important}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
 }

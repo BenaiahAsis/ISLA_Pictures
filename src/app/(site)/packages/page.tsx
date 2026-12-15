@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CtaBanner, PageHero } from "@/components/site/Sections";
 import { getAddons, getAlbums, getFaqs, getPackages, getSettings } from "@/lib/data";
 import { peso } from "@/lib/format";
+import { PageFade } from "@/components/site/PageFade";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/packages" },
@@ -14,7 +15,7 @@ export default async function PackagesPage() {
   const [pkgs, addons, faqs, s, albums] = await Promise.all([getPackages(), getAddons(), getFaqs(), getSettings(), getAlbums()]);
   const ctaPhoto = albums[1]?.cover ?? albums[0]?.cover ?? null;
   return (
-    <>
+    <PageFade>
       <PageHero eyebrow="Packages · 2026–2027" title="Collections for *every kind of celebration*" lead={s.packagesIntro} />
 
       <section style={{ paddingBottom: "clamp(60px,8vw,110px)" }}>
@@ -58,6 +59,6 @@ export default async function PackagesPage() {
       )}
 
       <CtaBanner eyebrow="Not sure which fits?" title="We’ll help you *choose*" photo={ctaPhoto} />
-    </>
+    </PageFade>
   );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
 import { AlbumGallery } from "@/components/album/AlbumGallery";
 import { Arrow, ArrowBack } from "@/components/icons";
@@ -7,6 +8,7 @@ import { Photo } from "@/components/Photo";
 import { CtaBanner } from "@/components/site/Sections";
 import { getAlbum, getAlbums } from "@/lib/data";
 import { monthYear } from "@/lib/format";
+import { PageFade } from "@/components/site/PageFade";
 
 export async function generateStaticParams() {
   const albums = await getAlbums();
@@ -40,9 +42,11 @@ export default async function AlbumPage({ params }: PageProps<"/portfolio/[slug]
   const [first, ...restName] = album.title.split(" & ");
 
   return (
-    <>
+    <PageFade>
       <section className="ahero">
-        <Photo photo={album.cover ?? album.photos[0]} alt={album.title} priority sizes="100vw" />
+        <ViewTransition name={`cover-${album.slug}`} share="morph" default="none">
+          <Photo photo={album.cover ?? album.photos[0]} alt={album.title} priority sizes="100vw" />
+        </ViewTransition>
         <div className="copy">
           <div className="wrap">
             <Link href="/portfolio" className="back"><ArrowBack />All stories</Link>
@@ -87,7 +91,9 @@ export default async function AlbumPage({ params }: PageProps<"/portfolio/[slug]
                 <Link href={`/portfolio/${next.slug}`} className="link">View story <Arrow /></Link>
               </div>
               <Link href={`/portfolio/${next.slug}`} aria-label={`Next story: ${next.title}`}>
-                <Photo photo={next.cover} alt={next.title} sizes="(max-width: 960px) 100vw, 50vw" />
+                <ViewTransition name={`cover-${next.slug}`} share="morph" default="none">
+                  <Photo photo={next.cover} alt={next.title} sizes="(max-width: 960px) 100vw, 50vw" />
+                </ViewTransition>
               </Link>
             </div>
           </div>
@@ -95,6 +101,6 @@ export default async function AlbumPage({ params }: PageProps<"/portfolio/[slug]
       )}
 
       <CtaBanner eyebrow="Planning something similar?" title="Let’s tell *your story*" photo={album.cover} />
-    </>
+    </PageFade>
   );
 }
