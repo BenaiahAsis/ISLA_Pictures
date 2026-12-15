@@ -223,7 +223,7 @@ body.menu-open .menu a.big{transform:none;opacity:1}
 
 /* portfolio */
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:36px}
-.chip{height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line-2);background:transparent;cursor:pointer;font-size:12px;letter-spacing:.14em;text-transform:uppercase;transition:all .3s}
+.chip{height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line-2);background:transparent;cursor:pointer;font-size:12px;letter-spacing:.14em;text-transform:uppercase;transition:color .3s,background-color .3s,border-color .3s}
 .chip sup{font-size:10px;margin-left:4px;color:var(--ink-3)}
 .chip:hover{border-color:var(--ink)}
 .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
@@ -241,7 +241,7 @@ body.menu-open .menu a.big{transform:none;opacity:1}
 .ahero h1{margin-top:14px}
 .back{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:22px;color:rgba(255,255,255,.85)}
 .facts{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;margin-top:48px}
-.facts dt{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)}
+.facts dt{font-size:13px;letter-spacing:.04em;color:var(--ink-3)}
 .facts dd{font-family:var(--serif);font-size:22px;margin-top:4px}
 .gal{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(10px,1.4vw,20px)}
 .gal button{border:0;padding:0;cursor:zoom-in;background:none;display:block}
@@ -283,7 +283,7 @@ body.menu-open .menu a.big{transform:none;opacity:1}
 .pkg.feat .eyebrow,.pkg.feat .muted{color:rgba(246,241,234,.65)}
 .pkg h2{font-size:38px;margin:10px 0 4px}
 .price{font-family:var(--serif);font-size:46px;line-height:1;margin:22px 0 4px;font-variant-numeric:lining-nums tabular-nums}
-.price small{font-family:var(--sans);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:8px}
+.price small{font-family:var(--sans);font-size:14px;letter-spacing:.04em;color:var(--ink-3);display:block;margin-bottom:8px}
 .pkg.feat .price small{color:rgba(246,241,234,.6)}
 .pkg ul{list-style:none;margin:28px 0 34px;flex:1}
 .pkg li{padding:11px 0 11px 26px;border-top:1px solid var(--line);position:relative;font-size:15px}
@@ -316,7 +316,7 @@ body.menu-open .menu a.big{transform:none;opacity:1}
 .form{display:grid;grid-template-columns:1fr 1fr;gap:28px 24px}
 .f{display:flex;flex-direction:column;gap:8px}
 .f.full{grid-column:1/-1}
-.f label,.f legend{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)}
+.f label,.f legend{font-size:13px;letter-spacing:.04em;color:var(--ink-3)}
 .f input,.f select,.f textarea{border:0;border-bottom:1px solid var(--line-2);background:transparent;padding:10px 0 12px;font-size:17px;border-radius:0;outline:none;transition:border-color .3s;-webkit-appearance:none;appearance:none}
 .f select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231E1A17'/%3E%3C/svg%3E") right 4px center no-repeat}
 .f textarea{resize:vertical;min-height:110px}
@@ -328,7 +328,7 @@ body.menu-open .menu a.big{transform:none;opacity:1}
 fieldset.f{border:0}
 .seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .seg input{position:absolute;opacity:0;pointer-events:none}
-.seg label{height:42px;padding:0 18px;display:inline-flex;align-items:center;border-radius:999px;border:1px solid var(--line-2);cursor:pointer;font-size:14px;letter-spacing:.02em;text-transform:none;color:var(--ink);transition:all .25s}
+.seg label{height:42px;padding:0 18px;display:inline-flex;align-items:center;border-radius:999px;border:1px solid var(--line-2);cursor:pointer;font-size:14px;letter-spacing:.02em;text-transform:none;color:var(--ink);transition:color .25s,background-color .25s,border-color .25s}
 .seg input:checked+label{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .seg input:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
 .done{text-align:center;padding:60px 20px;display:none}

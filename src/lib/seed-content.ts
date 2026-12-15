@@ -172,7 +172,7 @@ export const SEED_FAQS = [
   {
     question: "We’re shy in front of the camera. Is that okay?",
     answer:
-      "Most couples are! We use simple prompts instead of stiff poses, and most of the day you won’t even notice us.",
+      "Most couples are, at first. We use simple prompts instead of stiff poses, and most of the day you won’t even notice us.",
   },
 ];
 
