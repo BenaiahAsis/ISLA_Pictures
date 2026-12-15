@@ -34,6 +34,7 @@ export function PortfolioGrid({ albums }: { albums: AlbumSummary[] }) {
                 as="h2"
                 natural
                 className={STAGGER[n] ?? ""}
+                priority={n === 0}
                 sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 33vw"
               />
             ))}

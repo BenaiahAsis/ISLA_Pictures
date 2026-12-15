@@ -18,7 +18,7 @@ export function Footer({ links }: { links: SocialLinks }) {
             <p className="muted" style={{ marginTop: 16, maxWidth: "32ch" }}>{SITE.footerBlurb}</p>
           </div>
           <div>
-            <h3>Explore</h3>
+            <h2>Explore</h2>
             <ul>
               <li><Link href="/portfolio">Portfolio</Link></li>
               <li><Link href="/about">About</Link></li>
@@ -27,7 +27,7 @@ export function Footer({ links }: { links: SocialLinks }) {
             </ul>
           </div>
           <div>
-            <h3>Follow</h3>
+            <h2>Follow</h2>
             <ul>
               <li><a href={links.instagram} target="_blank" rel="noopener">Instagram</a></li>
               <li><a href={links.facebook} target="_blank" rel="noopener">Facebook</a></li>
@@ -35,7 +35,7 @@ export function Footer({ links }: { links: SocialLinks }) {
             </ul>
           </div>
           <div>
-            <h3>Studio</h3>
+            <h2>Studio</h2>
             <ul>
               <li>Bacolod City</li>
               <li>Negros Occidental</li>

@@ -12,6 +12,7 @@ export function StoryCard({
   natural = false,
   as: Heading = "h3",
   sizes = "(max-width: 960px) 100vw, 50vw",
+  priority = false,
 }: {
   album: AlbumSummary;
   className?: string;
@@ -20,6 +21,8 @@ export function StoryCard({
   sizes?: string;
   /** Heading level: h2 where the page has no h2 above the cards. */
   as?: "h2" | "h3";
+  /** Load the cover straight away (the first card on screen). */
+  priority?: boolean;
 }) {
   const c = album.cover;
   return (
@@ -30,6 +33,7 @@ export function StoryCard({
           photo={c}
           alt={`${album.title}: ${album.category}${album.location ? ` in ${album.location}` : ""}`}
           sizes={sizes}
+          priority={priority}
           style={natural && c ? { aspectRatio: cardRatio(c.width, c.height) } : undefined}
         />
         </ViewTransition>
