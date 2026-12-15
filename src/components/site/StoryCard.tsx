@@ -27,7 +27,7 @@ export function StoryCard({
       <ViewTransition name={`cover-${album.slug}`} share="morph" default="none">
       <Photo
         photo={c}
-        alt={`${album.title}: ${album.category} in ${album.location}`}
+        alt={`${album.title}: ${album.category}${album.location ? ` in ${album.location}` : ""}`}
         sizes={sizes}
         style={natural && c ? { aspectRatio: cardRatio(c.width, c.height) } : undefined}
       />
