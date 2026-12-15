@@ -1,9 +1,11 @@
 import { cache } from "react";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { serverClient } from "@/lib/supabase/server";
 
 /** The signed-in owner, or null. Checks the admins table, not just "has an account". */
 export const getAdmin = cache(async () => {
+  await connection(); // depends on who is signed in: always render per request, never prerender
   const supabase = await serverClient();
   const { data } = await supabase.auth.getUser();
   if (!data.user) return null;

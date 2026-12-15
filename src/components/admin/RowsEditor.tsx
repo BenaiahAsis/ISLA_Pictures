@@ -17,7 +17,7 @@ function Input({ f, value, onChange }: { f: Field; value: RowData[string]; onCha
   const id = useId();
   if (f.type === "bool")
     return (
-      <label className="check">
+      <label className="chk">
         <input type="checkbox" checked={Boolean(value)} onChange={(e) => onChange(e.target.checked)} /> {f.label}
       </label>
     );

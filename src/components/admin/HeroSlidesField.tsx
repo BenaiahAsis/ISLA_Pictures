@@ -31,7 +31,7 @@ export function HeroSlidesField({
       <input type="hidden" name="hero_slides" value={JSON.stringify(slides)} />
       <div className="pairs">
         {slides.map((s, i) => (
-          <div className="pair hero" key={s.photo_id + i}>
+          <div className="pair hslide" key={s.photo_id + i}>
             <div className="hthumb">
               {urlOf(s.photo_id) && <Image src={urlOf(s.photo_id)!} alt="" fill sizes="64px" />}
             </div>
