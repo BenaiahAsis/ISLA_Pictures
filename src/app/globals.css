@@ -160,6 +160,7 @@ body.menu-open .menu a.big{transform:none;opacity:1}
 .stories{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2.4vw,36px)}
 .story{display:block;position:relative}
 .story .ph{border-radius:2px}
+.story .pic{position:relative}
 .story:hover img{transform:scale(1.035)}
 .story .cap{display:flex;flex-direction:column-reverse;gap:6px;margin-top:18px}
 .story h3,.story h2{font-size:clamp(24px,2.2vw,32px)}

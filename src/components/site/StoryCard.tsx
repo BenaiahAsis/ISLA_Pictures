@@ -24,17 +24,19 @@ export function StoryCard({
   const c = album.cover;
   return (
     <Link href={`/portfolio/${album.slug}`} className={`story rv ${className}`}>
-      <ViewTransition name={`cover-${album.slug}`} share="morph" default="none">
-      <Photo
-        photo={c}
-        alt={`${album.title}: ${album.category}${album.location ? ` in ${album.location}` : ""}`}
-        sizes={sizes}
-        style={natural && c ? { aspectRatio: cardRatio(c.width, c.height) } : undefined}
-      />
-      </ViewTransition>
-      <span className="view">
-        View story <Arrow />
-      </span>
+      <div className="pic">
+        <ViewTransition name={`cover-${album.slug}`} share="morph" default="none">
+        <Photo
+          photo={c}
+          alt={`${album.title}: ${album.category}${album.location ? ` in ${album.location}` : ""}`}
+          sizes={sizes}
+          style={natural && c ? { aspectRatio: cardRatio(c.width, c.height) } : undefined}
+        />
+        </ViewTransition>
+        <span className="view">
+          View story <Arrow />
+        </span>
+      </div>
       <div className="cap">
         <Heading>{album.title}</Heading>
         <small>
