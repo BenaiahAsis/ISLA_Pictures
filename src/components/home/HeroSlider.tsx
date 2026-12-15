@@ -5,7 +5,7 @@ import { Photo, type PhotoData } from "@/components/Photo";
 
 type Slide = { photo: PhotoData; caption: string };
 
-/** Home hero: slow crossfade + zoom between photos, progress dots, caption. Copy is passed as children. */
+/** Home hero: slow crossfade + zoom between photos (plain fade with reduced motion), progress dots, caption. Copy is passed as children. */
 export function HeroSlider({ slides, children }: { slides: Slide[]; children: ReactNode }) {
   const [i, setI] = useState(0);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -13,7 +13,8 @@ export function HeroSlider({ slides, children }: { slides: Slide[]; children: Re
 
   const start = () => {
     if (timer.current) clearInterval(timer.current);
-    if (count < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Rotates even with reduced motion on; the CSS then uses a plain fade without the zoom.
+    if (count < 2) return;
     timer.current = setInterval(() => setI((n) => (n + 1) % count), 6000);
   };
 
