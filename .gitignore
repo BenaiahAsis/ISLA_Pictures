@@ -43,3 +43,6 @@ next-env.d.ts
 
 # temporary stand-in photos (client originals replace these); never commit
 seed-photos/
+
+# temporary media for one-off imports (never commit)
+public/tmp-import/

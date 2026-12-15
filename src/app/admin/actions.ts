@@ -53,6 +53,9 @@ function slugify(s: string) {
   );
 }
 
+// Same rule as the albums.video_url check in the database.
+const FACEBOOK_VIDEO = /^https:\/\/((www|m|web)\.)?facebook\.com\/\S+$|^https:\/\/fb\.watch\/\S+$/;
+
 function readAlbum(fd: FormData) {
   const title = text(fd, "title");
   const category = text(fd, "category") as Category;
@@ -61,6 +64,9 @@ function readAlbum(fd: FormData) {
   if (!CATEGORIES.includes(category)) return { error: "Pick a category." } as const;
   const date = text(fd, "event_date");
   if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) return { error: "That date doesn't look right." } as const;
+  const video = text(fd, "video_url");
+  if (video && !FACEBOOK_VIDEO.test(video))
+    return { error: "The video link must be a Facebook link starting with https://www.facebook.com/ (or https://fb.watch/)." } as const;
   return {
     values: {
       title,
@@ -71,6 +77,7 @@ function readAlbum(fd: FormData) {
       guests: text(fd, "guests"),
       story: text(fd, "story"),
       pull_quote: text(fd, "pull_quote"),
+      video_url: video,
     },
   } as const;
 }

@@ -37,6 +37,7 @@ type AlbumRow = {
   guests: string;
   story: string;
   pull_quote: string;
+  video_url?: string;
   cover_photo_id: string | null;
   featured: boolean;
   photos: { count: number }[];
@@ -85,6 +86,7 @@ async function albums(): Promise<AlbumSummary[]> {
     guests: r.guests,
     story: r.story,
     pullQuote: r.pull_quote,
+    videoUrl: r.video_url ?? "",
     featured: r.featured,
     cover: (r.cover_photo_id && covers.get(r.cover_photo_id)) || firsts.get(r.id) || null,
     photoCount: r.photos?.[0]?.count ?? 0,

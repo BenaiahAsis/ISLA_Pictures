@@ -14,6 +14,7 @@ export type AdminAlbum = {
   guests: string;
   story: string;
   pullQuote: string;
+  videoUrl: string;
   coverPhotoId: string | null;
   published: boolean;
   featured: boolean;
@@ -46,6 +47,7 @@ type Row = {
   guests: string;
   story: string;
   pull_quote: string;
+  video_url: string;
   cover_photo_id: string | null;
   published: boolean;
   featured: boolean;
@@ -53,7 +55,7 @@ type Row = {
 };
 
 const COLS =
-  "id, slug, title, category, location, event_date, coverage, guests, story, pull_quote, cover_photo_id, published, featured, photos:photos!photos_album_id_fkey(count)";
+  "id, slug, title, category, location, event_date, coverage, guests, story, pull_quote, video_url, cover_photo_id, published, featured, photos:photos!photos_album_id_fkey(count)";
 
 type CoverRow = { id: string; album_id: string; storage_path: string; width: number; height: number; blur_data_url: string | null };
 
@@ -83,6 +85,7 @@ async function withCovers(rows: Row[]): Promise<AdminAlbum[]> {
       guests: r.guests,
       story: r.story,
       pullQuote: r.pull_quote,
+      videoUrl: r.video_url,
       coverPhotoId: r.cover_photo_id,
       published: r.published,
       featured: r.featured,

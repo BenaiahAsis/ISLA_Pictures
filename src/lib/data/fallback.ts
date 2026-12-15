@@ -67,6 +67,7 @@ async function summaries(): Promise<AlbumSummary[]> {
       guests: a.guests,
       story: a.story,
       pullQuote: a.pullQuote,
+      videoUrl: "",
       featured: a.featured,
       cover: list[0] ?? null,
       photoCount: list.length,

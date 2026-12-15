@@ -45,6 +45,16 @@ export function AlbumForm({ album }: { album?: AdminAlbum }) {
         <label htmlFor="pull_quote">Highlighted quote (optional)</label>
         <input id="pull_quote" name="pull_quote" defaultValue={album?.pullQuote} placeholder="A line shown large in the middle of the gallery" />
       </div>
+      <div className="f full">
+        <label htmlFor="video_url">Video on Facebook (optional)</label>
+        <input
+          id="video_url"
+          name="video_url"
+          type="url"
+          defaultValue={album?.videoUrl}
+          placeholder="https://www.facebook.com/reel/…"
+        />
+      </div>
       <div className="f full form-foot">
         <button className="btn btn-dark" disabled={pending} type="submit">
           {pending ? "Saving…" : album ? "Save changes" : "Create album"}

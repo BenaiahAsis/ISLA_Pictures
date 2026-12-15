@@ -76,6 +76,13 @@ export default async function AlbumPage({ params }: PageProps<"/portfolio/[slug]
               <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
             ))}
           </dl>
+          {album.videoUrl && (
+            <p className="rv d2x" style={{ marginTop: 32 }}>
+              <a href={album.videoUrl} className="link" target="_blank" rel="noopener">
+                Watch the video on Facebook <Arrow />
+              </a>
+            </p>
+          )}
         </div>
       </section>
 

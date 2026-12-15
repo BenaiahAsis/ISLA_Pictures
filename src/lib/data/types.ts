@@ -21,6 +21,8 @@ export type AlbumSummary = {
   guests: string;
   story: string;
   pullQuote: string;
+  /** Link to the story's video on Facebook, or "" */
+  videoUrl: string;
   featured: boolean;
   cover: PhotoData | null;
   photoCount: number;
