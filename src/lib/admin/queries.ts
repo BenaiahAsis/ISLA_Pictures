@@ -103,7 +103,10 @@ export async function listAdminAlbums(): Promise<AdminAlbum[]> {
   const { data, error } = await supabase
     .from("albums")
     .select(COLS)
-    .order("sort_order", { ascending: false });
+    // Same order as the public portfolio.
+    .order("sort_order", { ascending: true })
+    .order("event_date", { ascending: false, nullsFirst: false })
+    .order("created_at", { ascending: false });
   if (error) throw new Error(`Couldn't load albums: ${error.message}`);
   return withCovers((data ?? []) as unknown as Row[]);
 }

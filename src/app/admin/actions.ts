@@ -96,8 +96,9 @@ export async function createAlbum(_: FormState, fd: FormData): Promise<FormState
     slug = `${base}-${n}`;
   }
 
-  const { data: last } = await supabase.from("albums").select("sort_order").order("sort_order", { ascending: false }).limit(1);
-  const sort_order = (last?.[0]?.sort_order ?? 0) + 1;
+  // Newest first: number the album before the current first one.
+  const { data: first } = await supabase.from("albums").select("sort_order").order("sort_order", { ascending: true }).limit(1);
+  const sort_order = (first?.[0]?.sort_order ?? 1) - 1;
 
   const { data, error } = await supabase
     .from("albums")
