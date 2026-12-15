@@ -23,7 +23,7 @@ export default async function PackagesPage() {
             {pkgs.map((p, i) => (
               <article key={p.id} className={`pkg rv ${i ? `d${i}x` : ""} ${p.featured ? "feat" : ""}`}>
                 {p.featured ? <span className="badge">Most chosen</span> : <span className="eyebrow">{p.forLabel}</span>}
-                <h3>{p.name}</h3>
+                <h2>{p.name}</h2>
                 {p.featured && <p className="muted">{p.forLabel}</p>}
                 <p className="price"><small>Starts at</small>{peso(p.price)}</p>
                 <ul>{p.features.map((f) => <li key={f}>{f}</li>)}</ul>

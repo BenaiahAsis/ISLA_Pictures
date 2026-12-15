@@ -9,6 +9,7 @@ export function StoryCard({
   album,
   className = "",
   natural = false,
+  as: Heading = "h3",
   sizes = "(max-width: 960px) 100vw, 50vw",
 }: {
   album: AlbumSummary;
@@ -16,6 +17,8 @@ export function StoryCard({
   /** Use the photo's own proportions (portfolio masonry) instead of the layout class's ratio. */
   natural?: boolean;
   sizes?: string;
+  /** Heading level: h2 where the page has no h2 above the cards. */
+  as?: "h2" | "h3";
 }) {
   const c = album.cover;
   return (
@@ -30,7 +33,7 @@ export function StoryCard({
         View story <Arrow />
       </span>
       <div className="cap">
-        <h3>{album.title}</h3>
+        <Heading>{album.title}</Heading>
         <small>
           {album.category}
           {album.location ? ` · ${shortPlace(album.location)}` : ""}

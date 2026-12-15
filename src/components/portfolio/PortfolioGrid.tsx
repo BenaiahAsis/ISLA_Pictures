@@ -24,7 +24,7 @@ export function PortfolioGrid({ albums }: { albums: AlbumSummary[] }) {
       <div className="masonry-wrap">
         <div className="masonry" id="mas" key={cat}>
           {shown.map((a) => (
-            <StoryCard key={a.id} album={a} natural sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 33vw" />
+            <StoryCard key={a.id} album={a} as="h2" natural sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 33vw" />
           ))}
         </div>
       </div>

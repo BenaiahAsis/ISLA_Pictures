@@ -59,7 +59,7 @@ export function Header({ links }: { links: SocialLinks }) {
     <>
       <header className={cls}>
         <div className="wrap">
-          <Link href="/" className="logo" aria-label="ISLA Pictures home">
+          <Link href="/" className="logo" aria-label="ISLAPICTURES home">
             ISLA<i>PICTURES</i>
           </Link>
           <nav className="nav" aria-label="Primary">
